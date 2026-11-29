@@ -1,0 +1,7 @@
+schema = 1
+id = "code-tint"
+name = "Code Block Tint"
+version = "0.1.0"
+description = "Recolors markdown fenced code blocks without touching the terminal or inline code."
+window = "window.luau"
+styles = ["code-tint.css"]

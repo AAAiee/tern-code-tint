@@ -1,0 +1,4 @@
+--!strict
+-- The styling lives in code-tint.css (declared by `styles` in plugin.toml).
+-- No window code is needed; this entry only satisfies the manifest's
+-- requirement that a plugin has a host or window half.

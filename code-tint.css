@@ -1,0 +1,17 @@
+/* Code Block Tint
+ *
+ * Tern paints fenced code blocks in omp's markdown with `--code-bg`
+ * (default: #0c0c0d in dark mode). Overriding the variable on the block
+ * changes the block and its header, but leaves the terminal, inline code
+ * and other surfaces alone.
+ *
+ * Replace the light-dark() pair with any color, e.g.
+ *   --code-bg: #1e2438;
+ * then run:  tern plugin reload code-tint
+ */
+.sf-md .md .code {
+	--code-bg: light-dark(
+		color-mix(in srgb, var(--accent) 10%, rgb(250 250 248 / 82%)),
+		color-mix(in srgb, var(--accent) 14%, rgb(16 16 24 / 74%))
+	);
+}

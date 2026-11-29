@@ -50,7 +50,7 @@ local function view(s)
 				title = "Code Tint",
 				pages = { { id = "tint", label = "Tint", icon = "palette" } },
 				page = s.page,
-				lead = "Recolors the background of Markdown fenced code blocks. Nothing else changes.",
+				lead = "Recolors the background of Markdown fenced code blocks and tool panels. The terminal and inline code keep their own colors.",
 				sections = {
 					{ id = "color", title = "Color", rows = {
 						{ id = "hue", label = "Hue", hint = "Pick a dot on the wheel, or step by 15 degrees.",
@@ -68,7 +68,7 @@ local function view(s)
 					} },
 					{ id = "apply", title = "Apply", rows = {
 						{ id = "apply", label = "Apply to all windows",
-							hint = s.status or "Updates every fenced code block in every window.",
+							hint = s.status or "Updates every fenced code block and tool panel in every window.",
 							control = { k = "action", act = "apply", label = "Apply" } },
 						{ id = "reset", label = "Theme default",
 							hint = "Use the plugin's theme-accent tint again.",

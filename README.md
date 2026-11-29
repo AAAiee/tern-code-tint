@@ -1,10 +1,12 @@
 # Code Block Tint
 
-A small Tern plugin that recolors **Markdown fenced code blocks**, and nothing else.
+A small Tern plugin that recolors **Markdown fenced code blocks and tool panels** (Bash,
+eval, and the rest), and nothing else.
 
 Tern hardcodes their background as `--code-bg: light-dark(#f8f8f6, #0c0c0d)` and exposes
-no setting for it. This plugin overrides the variable on `.sf-md .md .code`, so the
-terminal, inline code, and shell/tool output keep their own backgrounds.
+no setting for it; tool run bodies read `var(--run-bg, var(--code-bg))`. This plugin
+overrides `--code-bg` on `.sf-md .md .code` and `.sf-tool`, and names the same color as
+`--run-bg` on the run bodies, so the terminal and inline code keep their own backgrounds.
 
 ## Install
 
@@ -27,8 +29,8 @@ Run **Code Tint: Settings** from the palette. It opens a Code Tint page with:
 
 - A hue wheel of 24 dots, 15 degrees apart. Click a dot to set the hue.
 - A hue stepper in 15 degree steps, plus saturation, lightness, and opacity controls in 5% steps.
-- **Apply** writes the tint and recolors every fenced code block in every open window
-  immediately.
+- **Apply** writes the tint and recolors every fenced code block and tool panel in every
+  open window immediately.
 - **Reset** removes the saved tint and returns to the plugin's theme-accent default.
 
 The tint is stored in the plugin's kv store under `tint` as `{ h, s, l, a }` and persists

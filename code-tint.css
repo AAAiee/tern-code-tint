@@ -1,19 +1,27 @@
 /* Code Block Tint
  *
  * Tern paints fenced code blocks in omp's markdown with `--code-bg`
- * (default: #0c0c0d in dark mode). Overriding the variable on the block
- * changes the block and its header, but leaves the terminal, inline code
- * and other surfaces alone.
+ * (default: #0c0c0d in dark mode), and tool run bodies read
+ * `var(--run-bg, var(--code-bg))`. Overriding the variable on `.sf-md .md .code`
+ * tints the block, and on `.sf-tool` it reaches every code and run surface
+ * inside a tool card (Bash, eval, and the rest); `--run-bg` names it for the
+ * run body itself, which reads that first. The terminal and inline code keep
+ * their own backgrounds.
  *
  * This rule is the default when no tint is saved. The settings page's
  * Apply replaces it with a generated sheet at runtime; Reset removes that
  * sheet and this default shows again.
  */
-.sf-md .md .code {
+.sf-md .md .code,
+.sf-tool {
 	--code-bg: light-dark(
 		color-mix(in srgb, var(--accent) 10%, rgb(250 250 248 / 82%)),
 		color-mix(in srgb, var(--accent) 14%, rgb(16 16 24 / 74%))
 	);
+}
+
+.sf-tool [data-role='omp.run'] {
+	--run-bg: var(--code-bg);
 }
 
 /* Code Tint settings. The wheel is 24 dots 15 degrees apart on a 77px radius; each dot

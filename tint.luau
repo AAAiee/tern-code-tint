@@ -35,12 +35,13 @@ function tint.label(t: Tint): string
 	return string.format("hsl(%d %d%% %d%% / %d%%)", t.h, t.s, t.l, t.a)
 end
 
--- The window's sheet: the code block tint, plus the applied swatch on the settings page.
+-- The window's sheet: the code block and tool panel tint, plus the applied swatch on the
+-- settings page. Tool run bodies read `--run-bg` before `--code-bg`, so they need it named.
 function tint.css(t: Tint): string
 	local color = tint.label(t)
 	return string.format(
-		".sf-md .md .code { --code-bg: %s; }\n.sf-main[data-surface='plugin.code-tint.settings'] { --ct-applied: %s; }\n",
-		color, color
+		".sf-md .md .code, .sf-tool { --code-bg: %s; }\n.sf-tool [data-role='omp.run'] { --run-bg: %s; }\n.sf-main[data-surface='plugin.code-tint.settings'] { --ct-applied: %s; }\n",
+		color, color, color
 	)
 end
 

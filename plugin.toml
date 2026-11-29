@@ -1,8 +1,8 @@
 schema = 1
 id = "code-tint"
 name = "Code Block Tint"
-version = "0.2.0"
-description = "Recolors markdown fenced code blocks, with a settings page and a color wheel."
+version = "0.3.0"
+description = "Recolors markdown fenced code blocks and tool panels, with a settings page and a color wheel."
 host = "host.luau"
 window = "window.luau"
 styles = ["code-tint.css"]

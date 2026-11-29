@@ -5,13 +5,201 @@
  * changes the block and its header, but leaves the terminal, inline code
  * and other surfaces alone.
  *
- * Replace the light-dark() pair with any color, e.g.
- *   --code-bg: #1e2438;
- * then run:  tern plugin reload code-tint
+ * This rule is the default when no tint is saved. The settings page's
+ * Apply replaces it with a generated sheet at runtime; Reset removes that
+ * sheet and this default shows again.
  */
 .sf-md .md .code {
 	--code-bg: light-dark(
 		color-mix(in srgb, var(--accent) 10%, rgb(250 250 248 / 82%)),
 		color-mix(in srgb, var(--accent) 14%, rgb(16 16 24 / 74%))
 	);
+}
+
+/* Code Tint settings. The wheel is 24 dots 15 degrees apart on a 77px radius; each dot
+ * is rotated into place and counter-rotated so it stays upright. */
+
+/* The page sits on a backdrop, so it keeps its own backing instead of the wallpaper. */
+.sf-main[data-surface='plugin.code-tint.settings'] {
+	background: light-dark(#f7f7f9, #0f0f14) !important;
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] > .sf-prefs {
+	flex-grow: 1 !important;
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-wheel {
+	position: relative;
+	width: 176px;
+	height: 176px;
+	margin: 4px auto 8px;
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 21px;
+	height: 21px;
+	margin: -10.5px 0 0 -10.5px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 22%);
+	cursor: pointer;
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h0 {
+	transform: rotate(0deg) translate(77px) rotate(0deg);
+	background: hsl(0 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h1 {
+	transform: rotate(15deg) translate(77px) rotate(-15deg);
+	background: hsl(15 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h2 {
+	transform: rotate(30deg) translate(77px) rotate(-30deg);
+	background: hsl(30 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h3 {
+	transform: rotate(45deg) translate(77px) rotate(-45deg);
+	background: hsl(45 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h4 {
+	transform: rotate(60deg) translate(77px) rotate(-60deg);
+	background: hsl(60 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h5 {
+	transform: rotate(75deg) translate(77px) rotate(-75deg);
+	background: hsl(75 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h6 {
+	transform: rotate(90deg) translate(77px) rotate(-90deg);
+	background: hsl(90 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h7 {
+	transform: rotate(105deg) translate(77px) rotate(-105deg);
+	background: hsl(105 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h8 {
+	transform: rotate(120deg) translate(77px) rotate(-120deg);
+	background: hsl(120 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h9 {
+	transform: rotate(135deg) translate(77px) rotate(-135deg);
+	background: hsl(135 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h10 {
+	transform: rotate(150deg) translate(77px) rotate(-150deg);
+	background: hsl(150 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h11 {
+	transform: rotate(165deg) translate(77px) rotate(-165deg);
+	background: hsl(165 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h12 {
+	transform: rotate(180deg) translate(77px) rotate(-180deg);
+	background: hsl(180 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h13 {
+	transform: rotate(195deg) translate(77px) rotate(-195deg);
+	background: hsl(195 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h14 {
+	transform: rotate(210deg) translate(77px) rotate(-210deg);
+	background: hsl(210 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h15 {
+	transform: rotate(225deg) translate(77px) rotate(-225deg);
+	background: hsl(225 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h16 {
+	transform: rotate(240deg) translate(77px) rotate(-240deg);
+	background: hsl(240 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h17 {
+	transform: rotate(255deg) translate(77px) rotate(-255deg);
+	background: hsl(255 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h18 {
+	transform: rotate(270deg) translate(77px) rotate(-270deg);
+	background: hsl(270 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h19 {
+	transform: rotate(285deg) translate(77px) rotate(-285deg);
+	background: hsl(285 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h20 {
+	transform: rotate(300deg) translate(77px) rotate(-300deg);
+	background: hsl(300 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h21 {
+	transform: rotate(315deg) translate(77px) rotate(-315deg);
+	background: hsl(315 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h22 {
+	transform: rotate(330deg) translate(77px) rotate(-330deg);
+	background: hsl(330 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.h23 {
+	transform: rotate(345deg) translate(77px) rotate(-345deg);
+	background: hsl(345 72% 52%);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot:hover {
+	z-index: 1;
+	box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--t3);
+}
+
+/* The selected dot sits above its neighbours, which touch at this radius. */
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-dot.on {
+	z-index: 2;
+	box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent);
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-wheel-hub {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	color: var(--t3);
+	font-variant-numeric: tabular-nums;
+}
+
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-applied-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 4px;
+}
+
+/* The applied tint arrives as --ct-applied on this surface, from window.luau's sheet. */
+.sf-main[data-surface='plugin.code-tint.settings'] .ct-applied {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--ct-applied, var(--l3));
+	box-shadow: inset 0 0 0 1px var(--l4);
 }
